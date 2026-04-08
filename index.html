@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Companion</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain glow-icon"></i>
+                <span>SmartStudy</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li data-view="tutor"><i class="fa-solid fa-robot"></i> AI Tutor</li>
+                <li data-view="flashcards"><i class="fa-solid fa-layer-group"></i> Flashcards</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active-view">
+                <header>
+                    <h1>Welcome back, Scholar!</h1>
+                    <p>You're on a 5-day study streak. Keep it up!</p>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="glass-card stat-card">
+                        <h3>Topics Mastered</h3>
+                        <div class="stat-number">12</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>Flashcards Reviewed</h3>
+                        <div class="stat-number">145</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>Hours Studied</h3>
+                        <div class="stat-number">24.5</div>
+                    </div>
+                    <!-- Recent Activity -->
+                    <div class="glass-card recent-activity">
+                        <h3>Recent Activity</h3>
+                        <ul id="activity-list">
+                            <li><i class="fa-solid fa-check-circle"></i> Completed Biology Quiz</li>
+                            <li><i class="fa-solid fa-book"></i> Read "Cellular Responses"</li>
+                            <li><i class="fa-solid fa-layer-group"></i> Created 10 new Flashcards</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Tutor View -->
+            <section id="tutor" class="view-section">
+                <header>
+                    <h1>AI Chat Tutor</h1>
+                    <p>Ask anything. I'll break it down for you.</p>
+                </header>
+                <div class="chat-container glass-card">
+                    <div class="chat-history" id="chat-history">
+                        <div class="message ai-message">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="bubble">Hello! I'm your AI study tutor. What topic would you like to explore today?</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Explain quantum computing like I'm 5...">
+                        <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcards" class="view-section">
+                <header>
+                    <h1>Smart Flashcards</h1>
+                    <p>Review your auto-generated study cards.</p>
+                </header>
+                <div class="flashcard-controls">
+                    <button class="btn primary-btn" id="generate-btn"><i class="fa-solid fa-magic"></i> Generate New</button>
+                    <span class="card-counter">Card <span id="current-card-num">1</span> of <span id="total-cards-num">5</span></span>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="active-flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <h3 id="card-question">Loading...</h3>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3 id="card-answer">Loading...</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button class="btn icon-btn" id="prev-card-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="btn icon-btn" id="next-card-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
